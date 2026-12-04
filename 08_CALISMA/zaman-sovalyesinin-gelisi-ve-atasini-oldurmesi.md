@@ -283,3 +283,28 @@ Bu soruların tamamı aynı anda cevaplanmamalıdır. Bilgiler, hikâyenin ilerl
 **Süreklilik notu:** Bu dosya, Zaman Şövalyesi'nin okurla ilk karşılaşmasını, hedefini bulmasını, öldürmesini ve cinayet sonrasında köyde yaşananları aynı açılış bölümü içinde ele alan kanon dışı taslaktır. Köyün yerleşim ve geçim düzeni kullanıcı kararları doğrultusunda işlenmiştir. Ana üs ve teşkilat hakkındaki bilgiler yalnızca yazar notunda, ileride kullanılacak bir sır olarak tutulmuştur. Hedef kişinin adı, köyün kesin konumu, kesin soy bağı ve cinayet düzeneğinin teknik niteliği kullanıcı onayı olmadan kesinleştirilmemelidir.
 
 **Belge sonu — kanon dışı ayrıntılı anlatı taslağıdır. Kullanıcı onayı olmadan kanon kayıtlarına aktarılmamalıdır.**
+
+
+### 9.6. Meydanda büyüyen korku — anlatı sahnesi
+
+Cinayetin haberi köy meydanına ulaştığında akşamın son ışıkları evlerin damlarından çekiliyordu. Pazardan kalan birkaç kişi tezgâhlarını topluyor, gün boyunca alışveriş yapan köylüler evlerine dönmek için hazırlanıyordu. İlk haberi getiren adam meydanın ortasında durup nefesini toparlamaya çalıştı.
+
+“Bir adam öldürülmüş,” dedi. “Tarlaların yanındaki yolda. Kendi evlerinden biri.”
+
+Sözler önce birkaç kişinin arasında yayıldı. Ardından meydandaki konuşmalar kesildi; insanlar birbirlerine dönerek kimin öldüğünü, nerede bulunduğunu ve bunu kimin yapmış olabileceğini sormaya başladı. Ölenin adını duyanlar sessizleşti. Onu tanıyanlardan biri başını iki yana salladı.
+
+“Sabah burada alışveriş ediyordu. Bir düşmanı olduğunu hiç duymadım.”
+
+Bir başkası, gün içinde meydanda gördüğü yabancıyı hatırladı. Koyu renk giysileri ve alışılmadık görünüşü nedeniyle onu aklında tutmuştu. Ancak yabancının cinayetle ilgisi olduğunu söyleyebilecek bir kanıtı yoktu. Söylediği yalnızca bir gözlemdi; kalabalıkta ise gözlemler hızla şüpheye dönüşüyordu.
+
+Köyün yaşlılarından biri insanların birbirlerinin sözünü kesmesini engellemeye çalıştı. Olayın duyumlarla çözülemeyeceğini, önce aileye destek olunması ve çevrede gerçekten bir şey görenlerin dikkatlice dinlenmesi gerektiğini söyledi. Birkaç kişi ölenin evine gitmek üzere ayrıldı. Diğerleri meydanda kaldı; kimileri korkuyla, kimileri öfkeyle konuşmayı sürdürdü.
+
+Evler köyün içine sıkışmış değildi. Her aile kendi bahçesinin ve avlusunun çevresinde yaşıyordu. Bu da haberin kapı kapı dolaşmasına neden oldu: bir komşu diğerine seslendi, bir aile yakındaki eve uğradı, uzaktaki hanelere gidenler yolda karşılaştıkları insanlara olayı anlattı. Kısa süre içinde vadinin dağınık yerleşimindeki herkes, o gece birinin öldürüldüğünü öğrenmişti.
+
+Ertesi sabah kahvehane ve pazar çevresinde aynı mesele konuşuldu. İnsanlar alışverişlerini yaparken bile gözlerini yola çeviriyor, köye gelen yabancıları daha dikkatli süzüyordu. Sulama kanalında birlikte çalışan köylüler, işlerini sürdürmek zorunda oldukları hâlde konuşmalarını cinayete getiriyordu. Kimi, kanalın yakınındaki patikada bir iz görmüş olabileceğini söyledi; kimi bunun yalnızca gece karanlığında oluşmuş bir yanılgı olduğunu düşündü.
+
+Ölen adamın ailesinin acısı ise söylentilerin ötesindeydi. Büyük kardeşleri anne ve babalarının yanında duruyor, küçük kardeşleri evin içinde sessizce dolaşıyordu. Annesi, oğlunun eve dönmesini beklediği son akşamı tekrar tekrar anlatıyordu. Babası sorular soruyor, fakat her cevapsızlık onu daha da ağır bir sessizliğe itiyordu.
+
+Köylüler bir süre sonra gündelik işlerine dönmek zorunda kaldılar. Tarlalar ekilmeyi, bahçeler sulanmayı, hayvanlar beslenmeyi bekliyordu. Fakat köyün eski rahatlığı kaybolmuştu. Akşamları kapılar daha erken kapatılıyor, yoldan gelen ayak sesleri dikkatle dinleniyor, meydanda yabancı bir yüz görüldüğünde insanlar birbirlerine bakıyordu.
+
+Köy halkı bir cinayetin failini arıyordu. Hiçbiri, bu olayın yalnızca kendi köylerinin değil, başka bir evrenin geleceğini de değiştirmek üzere işlendiğini bilmiyordu.
