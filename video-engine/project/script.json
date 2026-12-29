@@ -1,0 +1,67 @@
+{
+  "project": {
+    "id": "evren-arsivi-sah-cem-001",
+    "title": "Sah Cem Sultan",
+    "subtitle": "Bir taht mucadelesinden alternatif bir tarihe",
+    "language": "tr",
+    "genre": "historical-documentary",
+    "target_duration_seconds": 300,
+    "resolution": {
+      "width": 1920,
+      "height": 1080
+    },
+    "frame_rate": 30,
+    "video_codec": "h264",
+    "audio_codec": "aac"
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "Bir sehzadenin dogusu",
+      "start_seconds": 0,
+      "duration_seconds": 40,
+      "classification": "historical"
+    },
+    {
+      "id": "education",
+      "title": "Sehzadenin yetismesi",
+      "start_seconds": 40,
+      "duration_seconds": 45,
+      "classification": "historical"
+    },
+    {
+      "id": "succession",
+      "title": "1481: Taht mucadelesi",
+      "start_seconds": 85,
+      "duration_seconds": 50,
+      "classification": "historical"
+    },
+    {
+      "id": "exile",
+      "title": "Surgun ve Avrupa",
+      "start_seconds": 135,
+      "duration_seconds": 50,
+      "classification": "historical"
+    },
+    {
+      "id": "turning-point",
+      "title": "Tarihin kirilma noktasi",
+      "start_seconds": 185,
+      "duration_seconds": 65,
+      "classification": "alternate-history"
+    },
+    {
+      "id": "new-history",
+      "title": "Sah Cem: Baska bir tarih",
+      "start_seconds": 250,
+      "duration_seconds": 50,
+      "classification": "alternate-history"
+    }
+  ],
+  "production_notes": [
+    "Historical claims must be checked against the repository research files.",
+    "The first meeting date with the Time Knight is unresolved; do not narrate a specific year.",
+    "The Time Knight and parallel-world elements must be identified as alternate-history fiction.",
+    "This manifest is an initial planning document and is not yet parsed by the executable."
+  ]
+}
