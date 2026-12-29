@@ -5,18 +5,23 @@
 #include <iostream>
 #include <string>
 #include <string_view>
+#include <vector>
 
 namespace {
 
 void print_usage() {
     std::cout
-        << "Evren Video Engine 0.2.0\n"
+        << "Evren Video Engine 0.3.0\n"
         << "Usage:\n"
         << "  evren-video\n"
         << "  evren-video render-still INPUT_IMAGE OUTPUT.mp4 "
-           "[DURATION_SECONDS] [FFMPEG_EXECUTABLE]\n\n"
-        << "Creates a 1920x1080, 30 FPS H.264 MP4 from one still image.\n"
-        << "Duration is limited to 1..300 seconds. Existing output files are not overwritten.\n";
+           "[DURATION_SECONDS] [FFMPEG_EXECUTABLE]\n"
+        << "  evren-video render-timeline OUTPUT.mp4 "
+           "SCENE_1_IMAGE SCENE_2_IMAGE SCENE_3_IMAGE "
+           "SCENE_4_IMAGE SCENE_5_IMAGE SCENE_6_IMAGE "
+           "[FFMPEG_EXECUTABLE]\n\n"
+        << "The six-scene timeline renders 300 seconds at 1920x1080, 30 FPS.\n"
+        << "Existing output files are never overwritten.\n";
 }
 
 bool parse_duration(const std::string_view value, int& duration) {
@@ -57,8 +62,32 @@ int main(const int argc, char* argv[]) {
             std::cerr << "Render failed: " << error << '\n';
             return 1;
         }
-
         std::cout << "MP4 created: " << options.output_video << '\n';
+        return 0;
+    }
+
+    if (argc >= 2 && std::string_view(argv[1]) == "render-timeline") {
+        if (argc != 9 && argc != 10) {
+            print_usage();
+            return 2;
+        }
+
+        evren::video::TimelineRenderOptions options;
+        options.output_video = argv[2];
+        for (int index = 3; index <= 8; ++index) {
+            options.scene_images.emplace_back(argv[index]);
+        }
+        if (argc == 10) {
+            options.ffmpeg_executable = argv[9];
+        }
+
+        std::string error;
+        if (!evren::video::render_timeline(options, error)) {
+            std::cerr << "Timeline render failed: " << error << '\n';
+            return 1;
+        }
+        std::cout << "Five-minute timeline rendered: "
+                  << options.output_video << '\n';
         return 0;
     }
 
@@ -81,12 +110,11 @@ int main(const int argc, char* argv[]) {
         return 1;
     }
 
-    std::cout << "Evren Video Engine 0.2.0\n"
+    std::cout << "Evren Video Engine 0.3.0\n"
               << "Timeline: Sah Cem Sultan\n"
               << "Scenes: " << scenes.size() << '\n'
               << "Runtime: " << target_runtime_seconds << " seconds\n"
               << "Timeline validation: OK\n"
-              << "Use --help to render a still-image MP4.\n";
-
+              << "Use --help for rendering commands.\n";
     return 0;
 }

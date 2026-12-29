@@ -1,6 +1,6 @@
 # Evren Arsivi Video Engine
 
-C++20 video-production tool for Evren Arsivi documentary projects. The application orchestrates the FFmpeg command-line program using a platform-specific process launcher; FFmpeg is not linked into the executable as a library in this MVP.
+C++20 video-production tool for Evren Arsivi documentary projects. The application orchestrates the FFmpeg command-line program using a platform-specific process launcher; FFmpeg is not linked into the executable as a library.
 
 ## Current project
 
@@ -9,13 +9,13 @@ C++20 video-production tool for Evren Arsivi documentary projects. The applicati
 - Target runtime: 5 minutes
 - Master target: 1920x1080, 30 FPS, H.264 video, AAC audio (audio pipeline is not implemented yet)
 
-## MVP 0.2: still-image rendering
+## MVP 0.3: six-scene silent assembly
 
-The executable can create a silent MP4 from one still image. It preserves the image aspect ratio, fits it inside a 1920x1080 frame, pads unused space, and encodes H.264/yuv420p.
+The engine can now assemble the six-scene Cem Sultan timeline into one silent H.264 MP4. It requires one image for each scene, in timeline order, and uses the durations defined by the C++ timeline (40, 45, 50, 50, 65, and 50 seconds; 300 seconds total).
 
-The renderer uses one encoder thread and one filter thread to limit resource usage. Duration is limited to 1..300 seconds. It refuses to overwrite an existing output file. Process arguments are passed without shell interpolation.
+Each still is scaled proportionally into a 1920x1080 frame and padded without stretching. Scene boundaries are hard cuts in this version. Narration, music, subtitles, animated camera moves, and transitions are not implemented yet.
 
-This MVP does not yet render the full six-scene film. Audio, narration, subtitles, transitions, motion effects, JSON timeline loading, and final film assembly remain future work.
+The renderer uses one encoder thread and one filter thread to limit resource use. It refuses to overwrite an existing output file. Process arguments are passed without shell interpolation. Media files and generated MP4s are excluded from Git.
 
 ## Dependencies
 
@@ -31,8 +31,6 @@ sudo apt install cmake ninja-build g++ ffmpeg
 ```
 
 ### MSYS2 UCRT64
-
-Run from the UCRT64 environment:
 
 ```sh
 pacman -S --needed \
@@ -52,17 +50,15 @@ cmake --build build
 
 On Windows:
 
-```sh
-./build/evren-video.exe
+```powershell
+.\build\evren-video.exe
 ```
 
 ## Tests
 
-Build and run the timeline validation tests with CTest:
-
-\`\`\`sh
+```sh
 ctest --test-dir build --output-on-failure
-\`\`\`
+```
 
 The tests cover the six-scene/300-second baseline, empty timelines, invalid scene duration, and total-runtime mismatch.
 
@@ -72,31 +68,31 @@ The tests cover the six-scene/300-second baseline, empty timelines, invalid scen
 ./build/evren-video render-still assets/images/test-image.jpg output/test.mp4 5
 ```
 
-If FFmpeg is not available through `PATH`, pass its executable path as the final argument:
+## Render the five-minute silent timeline
+
+Supply six image paths in this exact order: opening, education, succession, exile, turning-point, new-history.
 
 ```sh
-./build/evren-video render-still input.jpg output/test.mp4 5 /path/to/ffmpeg
+./build/evren-video render-timeline output/cem-sultan-silent.mp4 \
+  assets/images/01-opening.jpg \
+  assets/images/02-education.jpg \
+  assets/images/03-succession.jpg \
+  assets/images/04-exile.jpg \
+  assets/images/05-turning-point.jpg \
+  assets/images/06-new-history.jpg
 ```
 
-Windows example:
+If FFmpeg is not available through `PATH`, append its executable path as the final argument.
 
-```powershell
-.\build\evren-video.exe render-still .\assets\images\test.jpg .\output\test.mp4 5 C:\msys64\ucrt64\bin\ffmpeg.exe
-```
+## Historical integrity
 
-## Timeline and archive integrity
+Historical research and alternate-history decisions remain governed by the parent archive. This video project does not modify the archive's canon or historical source documents. The first meeting date with the Time Knight remains unresolved and must not be narrated as a settled historical fact. The Time Knight and parallel-world material must be visibly identified as fiction.
 
-The initial six-scene plan is in `project/script.json`; its durations total exactly 300 seconds. The executable validates the matching in-code timeline.
+## Not yet implemented
 
-Historical research and alternate-history decisions remain governed by the parent archive. This video project does not modify the archive's canon or historical source documents. The first meeting date with the Time Knight remains unresolved and must not be narrated as a settled historical fact.
-
-## Planned implementation sequence
-
-1. Verify the build and still-image render on the target development environment.
-2. Add media asset inventory and metadata validation.
-3. Implement six-scene timeline rendering and transitions.
-4. Add narration, music, and subtitles.
-5. Add bounded-memory rendering, progress reporting, cancellation, and safe failure handling.
-6. Produce and inspect the five-minute master.
-
-Large media files and generated renders are intentionally excluded from Git.
+- JSON manifest parsing
+- Audio, narration, and music mixing
+- Subtitles and title cards
+- Animated camera movement and scene transitions
+- Progress reporting and cancellation
+- Final five-minute master with approved visual assets
