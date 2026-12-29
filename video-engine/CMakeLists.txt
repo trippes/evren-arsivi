@@ -31,3 +31,28 @@ else()
         -Wsign-conversion
     )
 endif()
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(evren-video-tests
+        src/timeline.cpp
+        tests/timeline_tests.cpp
+    )
+    target_compile_features(evren-video-tests PRIVATE cxx_std_20)
+    set_target_properties(evren-video-tests PROPERTIES CXX_EXTENSIONS OFF)
+    target_include_directories(evren-video-tests PRIVATE include)
+
+    if(MSVC)
+        target_compile_options(evren-video-tests PRIVATE /W4 /permissive-)
+    else()
+        target_compile_options(evren-video-tests PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic
+            -Wconversion
+            -Wsign-conversion
+        )
+    endif()
+
+    add_test(NAME timeline-validation COMMAND evren-video-tests)
+endif()

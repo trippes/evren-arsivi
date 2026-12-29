@@ -56,6 +56,16 @@ On Windows:
 ./build/evren-video.exe
 ```
 
+## Tests
+
+Build and run the timeline validation tests with CTest:
+
+\`\`\`sh
+ctest --test-dir build --output-on-failure
+\`\`\`
+
+The tests cover the six-scene/300-second baseline, empty timelines, invalid scene duration, and total-runtime mismatch.
+
 ## Render a test clip
 
 ```sh
